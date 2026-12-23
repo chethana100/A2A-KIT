@@ -1,0 +1,12 @@
+agent:
+  name: LangChain Planner Agent
+  description: Trip-planner whose brain is a LangChain chain that calls the Calculator Agent as a tool.
+server:
+  port: 9002
+skills:
+  - id: plan-trip
+    name: Plan trip
+    description: Given a distance in km, returns miles via the Calculator Agent.
+    tags: [travel]
+logic:
+  use: examples.agent_planner.chain:logic

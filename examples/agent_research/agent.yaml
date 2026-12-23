@@ -1,0 +1,19 @@
+agent:
+  name: Gemini Research Agent
+  description: An LLM-powered research agent using Google Gemini.
+  version: 0.1.0
+
+server:
+  host: 127.0.0.1
+  port: 9003
+
+skills:
+  - id: research
+    name: Research
+    description: Answers research questions using Google Gemini.
+    tags: [research, gemini, llm]
+    examples:
+      - "Explain how large language models work."
+
+logic:
+  use: examples.agent_research.logic:GeminiResearchAgent

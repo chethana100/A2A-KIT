@@ -1,0 +1,19 @@
+agent:
+  name: Gemini LangChain Agent
+  description: A Gemini-powered research assistant built using LangChain.
+  version: 0.1.0
+
+server:
+  host: 127.0.0.1
+  port: 9004
+
+skills:
+  - id: research
+    name: LangChain Research
+    description: Answers questions using a LangChain pipeline powered by Gemini.
+    tags: [langchain, gemini, research]
+    examples:
+      - "Explain how artificial intelligence works."
+
+logic:
+  use: examples.agent_langchain.logic:logic

@@ -1,0 +1,22 @@
+agent:
+  name: Trip Planner Agent
+  description: Plans road trips; delegates calculations to the Calculator Agent.
+  version: 0.1.0
+server:
+  host: 127.0.0.1
+  port: 9002
+skills:
+  - id: plan-trip
+    name: Plan trip
+    description: Given a distance in km, returns miles and fuel needed.
+    tags: [travel]
+    examples: ["Plan a 120 km trip"]
+logic:
+  use: examples.agent_planner.logic:PlannerAgent
+  options:
+    calculator_url: http://127.0.0.1:9001
+    calculator_key_env: CALC_API_KEY
+peers:
+  calculator:
+    url: http://127.0.0.1:9001
+    key_env: CALC_API_KEY

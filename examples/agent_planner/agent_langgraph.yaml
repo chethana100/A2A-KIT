@@ -1,0 +1,12 @@
+agent:
+  name: LangGraph Planner Agent
+  description: Same trip-planner skill, but its brain is a LangGraph graph.
+server:
+  port: 9003
+skills:
+  - id: plan-trip
+    name: Plan trip
+    description: Given a distance in km, returns miles.
+    tags: [travel]
+logic:
+  use: examples.agent_planner.graph:logic

@@ -1,0 +1,19 @@
+agent:
+  name: Multi-Agent Orchestrator
+  description: Coordinates multiple AI agents built with different frameworks through A2A.
+  version: 0.1.0
+
+server:
+  host: 127.0.0.1
+  port: 9007
+
+skills:
+  - id: multi-agent-analysis
+    name: Multi-Agent Analysis
+    description: Coordinates research, LangChain analysis, and LangGraph analysis agents to answer a question.
+    tags: [a2a, multi-agent, orchestration, langgraph]
+    examples:
+      - "Analyze how AI can improve business marketing."
+
+logic:
+  use: examples.agent_orchestrator.graph:logic

@@ -1,0 +1,19 @@
+agent:
+  name: Gemini LangGraph Agent
+  description: A Gemini-powered analysis agent using LangGraph workflows.
+  version: 0.1.0
+
+server:
+  host: 127.0.0.1
+  port: 9006
+
+skills:
+  - id: analysis
+    name: Intelligent Analysis
+    description: Classifies questions and routes them through different analysis nodes.
+    tags: [langgraph, gemini, analysis]
+    examples:
+      - "Analyze how AI can help businesses."
+
+logic:
+  use: examples.agent_langgraph.graph:logic

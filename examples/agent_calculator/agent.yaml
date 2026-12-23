@@ -1,0 +1,24 @@
+agent:
+  name: Calculator Agent
+  description: Evaluates arithmetic and converts distance units (km, m, mi, ft).
+  version: 0.1.0
+  organization: a2a-kit demo
+server:
+  host: 127.0.0.1
+  port: 9001
+skills:
+  - id: calculate
+    name: Calculate
+    description: Evaluate a maths expression such as "2+3*4".
+    tags: [math]
+    examples: ["12*7 + 3"]
+  - id: convert-distance
+    name: Convert distance
+    description: Convert between km, m, mi and ft.
+    tags: [units]
+    examples: ["convert 10 km to mi"]
+logic:
+  use: examples.agent_calculator.logic:CalculatorAgent
+auth:
+  type: api_key          # secret comes from env var A2A_API_KEY, never from this file
+  key_env: CALC_API_KEY
