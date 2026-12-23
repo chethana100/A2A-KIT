@@ -32,7 +32,7 @@ except Exception:  # pragma: no cover
 AGENTS = [
     {"key": "calculator", "name": "Calculator Agent", "framework": "Custom Python",
      "url": "http://127.0.0.1:9001", "secured": True, "example": "12*7 + 3"},
-    {"key": "planner", "name": "Trip Planner Agent", "framework": "LangChain",
+    {"key": "planner", "name": "Trip Planner Agent", "framework": "Custom Python",
      "url": "http://127.0.0.1:9002", "secured": True, "example": "Plan a 120 km trip"},
     {"key": "research", "name": "Gemini Research Agent", "framework": "Gemini (google-genai)",
      "url": "http://127.0.0.1:9003", "secured": False, "example": "What is machine learning?"},
