@@ -7,7 +7,7 @@ if (-not $env:GEMINI_API_KEY) {
 }
 $env:GEMINI_MODEL = $Model
 "Key length: " + $env:GEMINI_API_KEY.Length
-$cfg = (Select-String -Path examples\*\*.yaml -Pattern "port:\s*$Port\b" | Select-Object -First 1).Path
+$cfg = (Select-String -Path examples\*\agent.yaml -Pattern "port:\s*$Port\b" | Select-Object -First 1).Path
 if (-not $cfg) { "No agent config uses port $Port"; return }
 if ($env:GEMINI_API_KEY.Length -eq 0) { "No key set - not starting"; return }
 "Starting $cfg on port $Port with model $Model"
