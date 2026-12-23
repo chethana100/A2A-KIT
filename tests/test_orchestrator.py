@@ -160,3 +160,12 @@ def test_failure_classification():
     }
     for text, expected in cases.items():
         assert classify_failure(text) == expected, text
+
+
+async def test_crashing_agent_keeps_its_failure_category(serve):
+    async def crash(task):
+        raise RuntimeError("429 RESOURCE_EXHAUSTED for project secret-project")
+    x, a = serve(crash), serve(good("A"))
+    rep = await run(serve, specs(("x", "Crashing Agent", x.url), ("a", "Agent A", a.url)))
+    assert rep.data[0]["agents"][0]["error_type"] == "quota_exceeded"
+    assert "secret-project" not in rep.text

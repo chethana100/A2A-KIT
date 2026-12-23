@@ -1,7 +1,11 @@
-﻿import os
+﻿import logging
+import os
 
 from google import genai
 from a2a_kit.contracts import Failed, Final, Progress, TaskInput
+from a2a_kit.errors import public_error
+
+log = logging.getLogger(__name__)
 
 
 class GeminiResearchAgent:
@@ -40,4 +44,5 @@ class GeminiResearchAgent:
             )
 
         except Exception as e:
-            yield Failed(f"Gemini request failed: {e}")
+            log.exception("Gemini request failed")
+            yield Failed(f"Gemini request failed: {public_error(e)}")

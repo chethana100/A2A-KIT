@@ -17,6 +17,13 @@ def test_config_requires_a_skill():
         AgentConfig.model_validate(cfg)
 
 
+def test_config_rejects_unknown_settings():
+    with pytest.raises(ValidationError, match="auht"):
+        AgentConfig.model_validate(base_cfg(auht={"type": "api_key"}))
+    with pytest.raises(ValidationError, match="key_evn"):
+        AgentConfig.model_validate(base_cfg(auth={"type": "api_key", "key_evn": "MY_KEY"}))
+
+
 def test_card_is_v1_shaped(serve):
     async def logic(task): return "hi"
     r = serve(logic)
@@ -90,7 +97,7 @@ async def test_crashing_logic_becomes_failed_task_not_a_broken_server(serve):
     async with RemoteAgent(serve(logic).url) as a:
         bad = await a.ask("boom")
         good = await a.ask("ok")
-    assert bad.state == "failed" and "kaboom" in bad.text
+    assert bad.state == "failed" and bad.text == "Agent error: internal error"   # details stay in the server log
     assert good.ok
 
 
@@ -224,3 +231,17 @@ async def test_cancel_running_task(serve):
         await stream.aclose()
         assert res.state == "canceled"
         assert (await a.get_task(task_id)).state == "canceled"
+
+
+@pytest.mark.parametrize("message, phrase", [
+    ("429 RESOURCE_EXHAUSTED for project secret-project", "quota exceeded"),
+    ("503 UNAVAILABLE at 10.0.0.5", "overloaded"),
+    ("401 bad key s3cret-key", "authentication"),
+    ("db password=s3cret-key at /srv/app", "internal error"),
+])
+def test_public_error_never_contains_exception_text(message, phrase):
+    from a2a_kit.errors import public_error
+    text = public_error(RuntimeError(message))
+    assert phrase in text
+    for private in ("secret-project", "10.0.0.5", "s3cret-key", "/srv/app"):
+        assert private not in text
